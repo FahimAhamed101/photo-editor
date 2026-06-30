@@ -43,7 +43,7 @@ import com.androworld.photoeditor.PeterJackson.JacobLuppino.ToniMaticevski;
 import com.androworld.photoeditor.PeterJackson.JennyKee.Bentesta;
 import com.androworld.photoeditor.R;
 import com.androworld.photoeditor.Util.Ads;
-import com.google.android.gms.ads.InterstitialAd;
+import com.google.android.gms.ads.interstitial.InterstitialAd;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -752,7 +752,7 @@ public class NevilleQuist extends Fragment implements View.OnClickListener, Seek
             ((Bentesta)getActivity()).showRatingDialog(true, new LocalBaseActivity.OnRateListner() {
                 @Override
                 public void onReminderLater() {
-                    Ads.Loadd(new Ads.Ad_lisoner() {
+                    Ads.Loadd(getActivity(), new Ads.Ad_lisoner() {
                         @Override
                         public void onSucssec(InterstitialAd mInterstitialAd) {
                             Intent intent = new Intent(getActivity(), Prexissesta.class);

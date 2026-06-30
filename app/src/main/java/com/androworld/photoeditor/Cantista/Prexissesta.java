@@ -27,13 +27,14 @@ import com.androworld.photoeditor.R;
 import com.google.android.gms.ads.AdListener;
 import com.google.android.gms.ads.AdLoader;
 import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.LoadAdError;
 import com.google.android.gms.ads.MobileAds;
 import com.google.android.gms.ads.VideoController;
 import com.google.android.gms.ads.VideoOptions;
-import com.google.android.gms.ads.formats.MediaView;
-import com.google.android.gms.ads.formats.NativeAdOptions;
-import com.google.android.gms.ads.formats.UnifiedNativeAd;
-import com.google.android.gms.ads.formats.UnifiedNativeAdView;
+import com.google.android.gms.ads.nativead.MediaView;
+import com.google.android.gms.ads.nativead.NativeAd;
+import com.google.android.gms.ads.nativead.NativeAdOptions;
+import com.google.android.gms.ads.nativead.NativeAdView;
 import com.google.android.gms.ads.initialization.InitializationStatus;
 import com.google.android.gms.ads.initialization.OnInitializationCompleteListener;
 
@@ -44,7 +45,7 @@ import java.util.Locale;
 public class Prexissesta extends LocalBaseActivity implements View.OnClickListener {
     private static final String ADMOB_AD_UNIT_ID = "ca-app-pub-3940256099942544/2247696110";
 
-    private UnifiedNativeAd nativeAd;
+    private NativeAd nativeAd;
 
 
 
@@ -252,13 +253,13 @@ public class Prexissesta extends LocalBaseActivity implements View.OnClickListen
 
 
     /**
-     * Populates a {@link UnifiedNativeAdView} object with data from a given
-     * {@link UnifiedNativeAd}.
+     * Populates a {@link NativeAdView} object with data from a given
+     * {@link NativeAd}.
      *
      * @param nativeAd the object containing the ad's assets
      * @param adView          the view to be populated
      */
-    private void populateUnifiedNativeAdView(UnifiedNativeAd nativeAd, UnifiedNativeAdView adView) {
+    private void populateNativeAdView(NativeAd nativeAd, NativeAdView adView) {
         // Set the media view. Media content will be automatically populated in the media view once
         // adView.setNativeAd() is called.
         MediaView mediaView = adView.findViewById(R.id.ad_media);
@@ -274,10 +275,10 @@ public class Prexissesta extends LocalBaseActivity implements View.OnClickListen
         adView.setStoreView(adView.findViewById(R.id.ad_store));
         adView.setAdvertiserView(adView.findViewById(R.id.ad_advertiser));
 
-        // The headline is guaranteed to be in every UnifiedNativeAd.
+        // The headline is guaranteed to be in every NativeAd.
         ((TextView) adView.getHeadlineView()).setText(nativeAd.getHeadline());
 
-        // These assets aren't guaranteed to be in every UnifiedNativeAd, so it's important to
+        // These assets aren't guaranteed to be in every NativeAd, so it's important to
         // check before trying to display them.
         if (nativeAd.getBody() == null) {
             adView.getBodyView().setVisibility(View.INVISIBLE);
@@ -337,7 +338,7 @@ public class Prexissesta extends LocalBaseActivity implements View.OnClickListen
 
         // Get the video controller for the ad. One will always be provided, even if the ad doesn't
         // have a video asset.
-        VideoController vc = nativeAd.getVideoController();
+        VideoController vc = nativeAd.getMediaContent().getVideoController();
 
         // Updates the UI to say whether or not this ad has a video asset.
     }
@@ -351,21 +352,20 @@ public class Prexissesta extends LocalBaseActivity implements View.OnClickListen
 
         AdLoader.Builder builder = new AdLoader.Builder(this, ADMOB_AD_UNIT_ID);
 
-        builder.forUnifiedNativeAd(new UnifiedNativeAd.OnUnifiedNativeAdLoadedListener() {
-            // OnUnifiedNativeAdLoadedListener implementation.
+        builder.forNativeAd(new NativeAd.OnNativeAdLoadedListener() {
             @Override
-            public void onUnifiedNativeAdLoaded(UnifiedNativeAd unifiedNativeAd) {
+            public void onNativeAdLoaded(NativeAd nativeAd) {
                 // You must call destroy on old ads when you are done with them,
                 // otherwise you will have a memory leak.
-                if (nativeAd != null) {
-                    nativeAd.destroy();
+                if (Prexissesta.this.nativeAd != null) {
+                    Prexissesta.this.nativeAd.destroy();
                 }
-                nativeAd = unifiedNativeAd;
+                Prexissesta.this.nativeAd = nativeAd;
                 FrameLayout frameLayout =
                         findViewById(R.id.fl_adplaceholder);
-                UnifiedNativeAdView adView = (UnifiedNativeAdView) getLayoutInflater()
+                NativeAdView adView = (NativeAdView) getLayoutInflater()
                         .inflate(R.layout.adunity, null);
-                populateUnifiedNativeAdView(unifiedNativeAd, adView);
+                populateNativeAdView(nativeAd, adView);
                 frameLayout.removeAllViews();
                 frameLayout.addView(adView);
             }
@@ -384,9 +384,9 @@ public class Prexissesta extends LocalBaseActivity implements View.OnClickListen
 
         AdLoader adLoader = builder.withAdListener(new AdListener() {
             @Override
-            public void onAdFailedToLoad(int errorCode) {
+            public void onAdFailedToLoad(LoadAdError loadAdError) {
                 Toast.makeText(Prexissesta.this, "Failed to load native ad: "
-                        + errorCode, Toast.LENGTH_SHORT).show();
+                        + loadAdError.getMessage(), Toast.LENGTH_SHORT).show();
             }
         }).build();
 

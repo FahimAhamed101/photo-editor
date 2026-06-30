@@ -16,6 +16,10 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    buildFeatures {
+        buildConfig = true
+    }
+
     buildTypes {
         debugMini {
             minifyEnabled true
@@ -53,7 +57,7 @@ dependencies {
     implementation 'org.jetbrains:annotations:24.0.0'
     implementation 'me.relex:circleindicator:2.1.6'
 
-    implementation 'com.google.android.gms:play-services-ads:22.6.0'
+    implementation 'com.google.android.gms:play-services-ads:19.8.0'
 
     implementation 'androidx.multidex:multidex:2.0.1'
     implementation 'de.hdodenhof:circleimageview:3.1.0'

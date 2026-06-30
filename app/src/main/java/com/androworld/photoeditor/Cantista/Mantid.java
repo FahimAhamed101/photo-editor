@@ -1,9 +1,6 @@
 package com.androworld.photoeditor.Cantista;
 
-import android.Manifest;
-import android.app.Activity;
 import android.content.Intent;
-import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Bundle;
@@ -21,7 +18,6 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.app.ActivityCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 
@@ -47,8 +43,6 @@ import java.io.File;
 import java.io.IOException;
 import java.util.Locale;
 
-import com.google.android.gms.ads.formats.UnifiedNativeAd;
-
 public class Mantid extends LocalBaseActivity {
 
     public static AppCompatActivity activity;
@@ -59,33 +53,31 @@ public class Mantid extends LocalBaseActivity {
     public static int counter = 0;
     float finalratings = 5;
 
-    private static String[] PERMISSIONS_STORAGE = {
-            Manifest.permission.READ_EXTERNAL_STORAGE,
-            Manifest.permission.WRITE_EXTERNAL_STORAGE
-    };
-
-    private static final int REQUEST_EXTERNAL_STORAGE = 1;
-
     boolean flag = false;
     private LindaBritten objDb;
-        private AdView mAdView;
+    private AdView mAdView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        MobileAds.initialize(this, new OnInitializationCompleteListener() {
-            @Override
-            public void onInitializationComplete(InitializationStatus initializationStatus) { }
-        });
-        mAdView = findViewById(R.id.adView);
-        AdRequest adRequest = new AdRequest.Builder().build();
-        mAdView.loadAd(adRequest);
+        try {
+            MobileAds.initialize(this, new OnInitializationCompleteListener() {
+                @Override
+                public void onInitializationComplete(InitializationStatus initializationStatus) {
+                }
+            });
+            mAdView = findViewById(R.id.adView);
+            if (mAdView != null) {
+                AdRequest adRequest = new AdRequest.Builder().build();
+                mAdView.loadAd(adRequest);
+            }
+        } catch (Throwable throwable) {
+            Log.e(TAG, "Ad initialization failed", throwable);
+        }
 
         objDb = new LindaBritten(getActivity());
-
-        verifyStoragePermissions(Mantid.this);
 
         activity = Mantid.this;
         objPref = new DeanandDanCaten(this);
@@ -123,15 +115,6 @@ public class Mantid extends LocalBaseActivity {
 
         }
     }
-
-    public static void verifyStoragePermissions(Activity activity) {
-        int permission = ActivityCompat.checkSelfPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE);
-
-        if (permission != PackageManager.PERMISSION_GRANTED) {
-            ActivityCompat.requestPermissions(activity, PERMISSIONS_STORAGE, REQUEST_EXTERNAL_STORAGE);
-        }
-    }
-
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         if (resultCode == RESULT_OK) {
@@ -307,4 +290,3 @@ public class Mantid extends LocalBaseActivity {
     }
 
 }
-

@@ -59,7 +59,7 @@ import com.flask.colorpicker.ColorPickerView;
 import com.flask.colorpicker.OnColorSelectedListener;
 import com.flask.colorpicker.builder.ColorPickerClickListener;
 import com.flask.colorpicker.builder.ColorPickerDialogBuilder;
-import com.google.android.gms.ads.InterstitialAd;
+import com.google.android.gms.ads.interstitial.InterstitialAd;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -1300,7 +1300,7 @@ public class AndyTruong extends Fragment implements View.OnClickListener, SeekBa
             ((Tempoll) getActivity()).showRatingDialog(true, new LocalBaseActivity.OnRateListner() {
                 @Override
                 public void onReminderLater() {
-                    Ads.Loadd(new Ads.Ad_lisoner() {
+                    Ads.Loadd(getActivity(), new Ads.Ad_lisoner() {
                         @Override
                             public void onSucssec(InterstitialAd mInterstitialAd) {
                             Intent intent = new Intent(getActivity(), Prexissesta.class);

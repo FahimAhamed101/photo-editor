@@ -1,64 +1,55 @@
 package com.androworld.photoeditor.Util;
 
+import android.app.Activity;
 import android.content.Context;
 
+import androidx.annotation.NonNull;
+
 import com.androworld.photoeditor.R;
-import com.google.android.gms.ads.AdListener;
+import com.google.android.gms.ads.AdError;
 import com.google.android.gms.ads.AdRequest;
-import com.google.android.gms.ads.InterstitialAd;
+import com.google.android.gms.ads.FullScreenContentCallback;
+import com.google.android.gms.ads.LoadAdError;
+import com.google.android.gms.ads.interstitial.InterstitialAd;
+import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback;
 
 public class Ads {
 
 
-    public static InterstitialAd   mInterstitialAd;
+    public static InterstitialAd mInterstitialAd;
 
-    public static void LoadAd(Context context){
-        mInterstitialAd = new InterstitialAd(context);
-        mInterstitialAd.setAdUnitId(context.getResources().getString(R.string.interstitial));
-        mInterstitialAd.loadAd(new AdRequest.Builder().build());
+    public static void LoadAd(Context context) {
+        AdRequest adRequest = new AdRequest.Builder().build();
+        InterstitialAd.load(context, context.getResources().getString(R.string.interstitial), adRequest, new InterstitialAdLoadCallback() {
+            @Override
+            public void onAdLoaded(@NonNull InterstitialAd interstitialAd) {
+                mInterstitialAd = interstitialAd;
+            }
+
+            @Override
+            public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+                mInterstitialAd = null;
+            }
+        });
     }
 
-    public static void Loadd(final Ad_lisoner ad_lisoner){
-        if (mInterstitialAd.isLoaded()) {
-            mInterstitialAd.setAdListener(new AdListener() {
+    public static void Loadd(final Activity activity, final Ad_lisoner ad_lisoner) {
+        if (mInterstitialAd != null) {
+            mInterstitialAd.setFullScreenContentCallback(new FullScreenContentCallback() {
                 @Override
-                public void onAdLoaded() {
-                    // Code to be executed when an ad finishes loading.
+                public void onAdDismissedFullScreenContent() {
+                    mInterstitialAd = null;
+                    LoadAd(activity);
+                    ad_lisoner.onSucssec(null);
                 }
 
                 @Override
-                public void onAdFailedToLoad(int errorCode) {
-                    // Code to be executed when an ad request fails.
+                public void onAdFailedToShowFullScreenContent(@NonNull AdError adError) {
+                    mInterstitialAd = null;
                     ad_lisoner.onun();
                 }
-
-                @Override
-                public void onAdOpened() {
-                    // Code to be executed when the ad is displayed.
-                }
-
-                @Override
-                public void onAdClicked() {
-                    // Code to be executed when the user clicks on an ad.
-                }
-
-                @Override
-                public void onAdLeftApplication() {
-                    // Code to be executed when the user has left the app.
-                }
-
-                @Override
-                public void onAdClosed() {
-                    // Code to be executed when the interstitial ad is closed.
-                    mInterstitialAd.loadAd(new AdRequest.Builder().build());
-                    ad_lisoner.onSucssec(mInterstitialAd);
-                }
             });
-            if (mInterstitialAd.isLoaded()) {
-                mInterstitialAd.show();
-            } else {
-                ad_lisoner.onun();
-            }
+            mInterstitialAd.show(activity);
         } else {
             ad_lisoner.onun();
         }
@@ -66,6 +57,7 @@ public class Ads {
 
     public interface Ad_lisoner {
         void onSucssec(InterstitialAd mInterstitialAd);
+
         void onun();
     }
 

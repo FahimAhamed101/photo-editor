@@ -13,6 +13,7 @@ android {
         versionName "1.0"
 
         vectorDrawables.useSupportLibrary = true
+        buildConfigField "String", "APPLICATION_ID", "\"com.yalantis.ucrop\""
     }
     buildTypes {
         release {
@@ -25,6 +26,11 @@ android {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
     lintOptions {
         abortOnError false
     }

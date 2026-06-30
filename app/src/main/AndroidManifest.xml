@@ -5,8 +5,9 @@
 
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.CAMERA" />
 
@@ -19,14 +20,15 @@
         android:usesCleartextTraffic="true"
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
-        tools:replace="android:icon">
+        tools:replace="android:icon,android:label">
 
         <activity android:name=".Cantista.Mantid" android:screenOrientation="portrait" />
         <activity android:name=".DirkBikkembergs.julesFrancoisCrahay.Dabdea" android:screenOrientation="portrait" />
         <activity android:name=".Cantista.Lajavab" android:screenOrientation="portrait" />
         <activity android:name=".RuthTarvydas.RichardTyler.Pnanterist" android:screenOrientation="portrait" />
         <activity android:name=".PeterJackson.JennyKee.Bentesta" android:screenOrientation="portrait" />
-        <activity android:name=".Cantista.Lantesta" android:screenOrientation="portrait" >
+        <activity android:name=".Cantista.Lantesta" android:screenOrientation="portrait"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
